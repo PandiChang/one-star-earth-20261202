@@ -10,23 +10,33 @@ Entry for the make.fun bounty [One-Star Reviews of Planet Earth](https://make.fu
 
 > 1 star. Beautiful planet, terrible tenants: they burn the furniture, poison the minibar ocean, and leave one-star reviews of the only home they have.
 
-中文：1 星。星球很美，租户很烂：他们烧家具、往迷你吧的海洋里下毒，还给自己唯一的家打一星差评。
+中文对照：1 星。美丽的星球，糟糕的住客：他们烧家具、往迷你吧海洋里投毒，还给自己唯一的家打一星差评。
 
 - Characters: 149 (gate: 1–159)
 - File: `entry.txt` (single line, no trailing newline)
 
 ## Why this line
 
-The review is written like a real hotel review that keeps escalating:
-the planet itself gets praised, the tenants get the one star. The
-complaints are concrete and visual — furniture burned, the minibar
-ocean poisoned — and the last clause turns the review on its own
-writers: the tenants are leaving one-star reviews of the only home
-they have. The meta twist is the second laugh, saved for the end.
+The review is written the way a furious hotel guest writes: a star rating
+up front, one compliment, then the complaints. Earth gets its compliment
+first — beautiful planet — and the drop into "terrible tenants" is where
+the joke turns. Humanity is recast as short-stay renters trashing a room
+they did not pay for: burning the furniture stands in for torched forests
+and scorched land, and the poisoned minibar ocean squeezes the whole sea
+into a hotel fridge we keep raiding and ruining. The closing twist is
+self-pointing: the people leaving the one-star review are the very
+tenants who wrecked the place, and the home they are rating one star is
+the only home they have.
 
 ## How it works
 
 `main.py` (Python 3 standard library only, no network) reads `entry.txt`,
-checks the gate (valid UTF-8, 1–159 characters, not only whitespace),
-copies it byte-for-byte to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default
-`/output`), then re-reads the output and verifies it matches.
+checks that it is not blank and that its length is within the 1–159
+character gate, and prints the entry to standard output. If a check
+fails, the reason goes to standard error and the exit code is 1.
+
+Run it from this directory with:
+
+```bash
+python3 main.py
+```
